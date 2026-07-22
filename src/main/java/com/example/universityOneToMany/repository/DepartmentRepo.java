@@ -9,5 +9,5 @@ import java.util.List;
 
 @Repository
 public interface DepartmentRepo extends JpaRepository<Department, Integer> {
-    List<Department> findById(int id);
+    List<Department> findByDepartmentDetailId(int id);
 }

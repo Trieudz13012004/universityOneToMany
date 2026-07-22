@@ -1,5 +1,6 @@
 package com.example.universityOneToMany.service;
 
+import com.example.universityOneToMany.DTO.CreateDepartmentDTO;
 import com.example.universityOneToMany.DTO.DepartmentDTO;
 import com.example.universityOneToMany.DTO.DepartmentDetailDTO;
 import com.example.universityOneToMany.DTO.StudentDTO;
@@ -8,7 +9,9 @@ import com.example.universityOneToMany.entity.Student;
 import com.example.universityOneToMany.repository.DepartmentRepo;
 import com.example.universityOneToMany.repository.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +39,7 @@ public class DepartmentService {
 
     // GET /departments/{id}
     public List<DepartmentDetailDTO> getDepartmentDetail(int id){
-        List<Department> departments = departmentRepo.findById(id);
+        List<Department> departments = departmentRepo.findByDepartmentDetailId(id);
         List<DepartmentDetailDTO> departmentDetailDTOS = new ArrayList<>();
         for (Department department : departments){
             DepartmentDetailDTO departmentDetailDTO = new DepartmentDetailDTO();
@@ -71,5 +74,35 @@ public class DepartmentService {
             studentDTOS.add(studentDTO);
         }
         return studentDTOS;
+    }
+
+    // POST  /departments
+    public Department CreateDepartment(CreateDepartmentDTO dto){
+        Department department = new Department();
+        department.setName(dto.getName());
+        department.setLocation(dto.getLocation());
+        departmentRepo.save(department);
+        return department;
+    }
+
+    // DELETE  /departments/{id}
+    public Department deleteDepartment(int id){
+        Department department = departmentRepo.findById(id).orElseThrow(()-> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "NOT FOUND"
+        ));
+        departmentRepo.delete(department);
+        return department;
+    }
+
+    // PUT  /departments/{id}
+    public void updateDepartment(int id, CreateDepartmentDTO dto){
+        Department department = departmentRepo.findById(id).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "NOT FOUND"
+        ));
+        department.setName(dto.getName());
+        department.setLocation(dto.getLocation());
+        departmentRepo.save(department);
     }
 }
