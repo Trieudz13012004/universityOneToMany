@@ -38,32 +38,32 @@ public class DepartmentService {
     }
 
     // GET /departments/{id}
-    public List<DepartmentDetailDTO> getDepartmentDetail(int id){
-        List<Department> departments = departmentRepo.findByDepartmentDetailId(id);
-        List<DepartmentDetailDTO> departmentDetailDTOS = new ArrayList<>();
-        for (Department department : departments){
-            DepartmentDetailDTO departmentDetailDTO = new DepartmentDetailDTO();
-            departmentDetailDTO.setId(department.getId());
-            departmentDetailDTO.setName(department.getName());
-            departmentDetailDTO.setLocation(department.getLocation());
-            List<StudentDTO> studentDTOS = new ArrayList<>();
-            for( Student student : department.getStudents()){
-                StudentDTO studentDTO = new StudentDTO();
-                studentDTO.setId(student.getId());
-                studentDTO.setFullName(student.getFullName());
-                studentDTO.setEmail(student.getEmail());
-                studentDTO.setAge(student.getAge());
-                studentDTOS.add(studentDTO);
-            }
-            departmentDetailDTO.setStudents(studentDTOS);
-            departmentDetailDTOS.add(departmentDetailDTO);
+    public DepartmentDetailDTO getDepartmentDetail(int id) {
+        Department department = departmentRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Department not found"));
+        DepartmentDetailDTO departmentDetailDTO = new DepartmentDetailDTO();
+        departmentDetailDTO.setId(department.getId());
+        departmentDetailDTO.setName(department.getName());
+        departmentDetailDTO.setLocation(department.getLocation());
+
+        List<StudentDTO> studentDTOS = new ArrayList<>();
+
+        for (Student student : department.getStudents()) {
+            StudentDTO studentDTO = new StudentDTO();
+
+            studentDTO.setId(student.getId());
+            studentDTO.setFullName(student.getFullName());
+            studentDTO.setEmail(student.getEmail());
+            studentDTO.setAge(student.getAge());
+            studentDTOS.add(studentDTO);
         }
-        return departmentDetailDTOS;
+        departmentDetailDTO.setStudents(studentDTOS);
+        return departmentDetailDTO;
     }
 
     // GET /departments/{id}/students
-    public List<StudentDTO> getAllStudentsEachDepartment(int departmentId){
-        List<Student> students = studentRepo.findByDepartmentId(departmentId);
+    public List<StudentDTO> getAllStudentsEachDepartment(int id){
+        List<Student> students = studentRepo.findByDepartment_Id(id);
         List<StudentDTO> studentDTOS = new ArrayList<>();
         for (Student student : students){
             StudentDTO studentDTO = new StudentDTO();

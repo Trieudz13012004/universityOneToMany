@@ -19,7 +19,7 @@ public class StudentService {
     @Autowired
     private StudentRepo studentRepo;
     @Autowired
-    private DepartmentRepo departmentRepo;
+    protected DepartmentRepo departmentRepo;
 
     // GET /students
     public List<StudentWithDepartmentDTO> findAll() {
@@ -38,12 +38,12 @@ public class StudentService {
         return studentWithDepartmentDTOs;
     }
 
-    //  POST  /students/{id}
+    //  POST  /students
     public void createStudent(CreateStudentDTO dto) {
         Student student = new Student();
-        student.setFullName(dto.getFullName());
-        student.setEmail(dto.getEmail());
         student.setAge(dto.getAge());
+        student.setEmail(dto.getEmail());
+        student.setFullName(dto.getFullName());
         //  Tìm department dựa vào id
         Department department = departmentRepo.findById(dto.getDepartmentId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Department Not Found"));
@@ -60,9 +60,9 @@ public class StudentService {
     public void updateStudent( int id, CreateStudentDTO dto) {
         // Tìm student cần update dựa vào id
         Student student = studentRepo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student Not Found"));
-        student.setFullName(dto.getFullName());
-        student.setEmail(dto.getEmail());
         student.setAge(dto.getAge());
+        student.setEmail(dto.getEmail());
+        student.setFullName(dto.getFullName());
 //       tìm deprartment ứng với id trong dto
         Department department = departmentRepo.findById(dto.getDepartmentId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Department Not Found"));
         student.setDepartment(department);

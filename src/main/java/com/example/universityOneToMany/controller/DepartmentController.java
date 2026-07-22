@@ -27,7 +27,7 @@ public class DepartmentController {
 
     // getById
     @GetMapping("/{id}")
-    public List<DepartmentDetailDTO> getDepartmentDetail(@PathVariable int id) {
+    public DepartmentDetailDTO getDepartmentDetail(@PathVariable int id) {
         return departmentService.getDepartmentDetail(id);
     }
 
